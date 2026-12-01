@@ -27,11 +27,10 @@ python3 examples/decision_demo.py
 
 ```bash
 cd examples
-bash call_jev.sh
-python3 decision_demo.py --response response.json
+bash call_jev.sh && python3 decision_demo.py --response response.json
 ```
 
-需要 curl 7.76 或更新版本。请求来自 `request.json`，响应保存在脚本同目录的 `response.json`。Python 程序读取其中的 `answers.team`，再应用教学分流策略。
+需要 curl 7.76 或更新版本。脚本读取 `request.json`，请求成功后才替换同目录的 `response.json`。请求失败时保留上次成功的文件，并跳过本轮分流。Python 程序读取 `answers.team`，再应用教学分流策略。
 
 默认阈值仅作演示；生产使用需验证阈值、检查响应、处理超时并配置降级。不要提交 API Key 或真实响应内容。
 

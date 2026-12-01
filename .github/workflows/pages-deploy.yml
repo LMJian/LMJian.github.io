@@ -36,6 +36,7 @@ jobs:
           python3 examples/codex-context-memory/examples/context_demo.py
           python3 scripts/package_jev_demo.py --check
           python3 examples/jev/examples/decision_demo.py
+          python3 scripts/check_jev_transport.py
           python3 scripts/package_prompt_engineering_demo.py --check
           python3 scripts/package_agent_learning_demos.py --check
           python3 scripts/package_llm_overview_demo.py --check
@@ -92,7 +93,11 @@ jobs:
           JEKYLL_ENV: production
 
       - name: Check generated pages
-        run: python3 scripts/check_site.py _site "${{ steps.pages.outputs.base_path }}"
+        env:
+          PAGES_BASE_PATH: ${{ steps.pages.outputs.base_path }}
+        run: |
+          python3 scripts/check_site.py _site "$PAGES_BASE_PATH"
+          python3 scripts/check_site_http.py _site "$PAGES_BASE_PATH"
 
       - name: Verify published holiday files
         run: python3 scripts/check_holidays.py --site _site

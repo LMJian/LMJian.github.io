@@ -201,12 +201,18 @@ Noul 返回一个 0 到 1 的 `noul` 值，表示“是”的概率。接近 1 �
 如果使用下载包，请先进入 `jev-demo/examples/`；如果手动练习，在保存 `request.json` 的目录执行。取得 API Key 并设置环境变量后，可以这样调用：
 
 ```bash
-curl --fail-with-body --silent --show-error --max-time 15 \
-  https://api.typesafe.ai/v1/systemone \
-  -H "Authorization: Bearer ${TYPESAFE_API_KEY:?请先设置 TYPESAFE_API_KEY}" \
-  -H "Content-Type: application/json" \
-  --data-binary @request.json \
-  -o response.json
+(
+  set -eu
+  response_tmp="$(mktemp './.response.XXXXXX')"
+  trap 'rm -f -- "$response_tmp"' EXIT
+  curl --fail-with-body --silent --show-error --max-time 15 \
+    https://api.typesafe.ai/v1/systemone \
+    -H "Authorization: Bearer ${TYPESAFE_API_KEY:?请先设置 TYPESAFE_API_KEY}" \
+    -H "Content-Type: application/json" \
+    --data-binary @request.json \
+    -o "$response_tmp"
+  mv -f -- "$response_tmp" response.json
+)
 ```
 
 请求方式依据[官方 Quick start](https://docs.typesafe.ai/introduction/quickstart)。`--fail-with-body` 需要 curl 7.76 或更新版本。`jev-latest` 适合快速试用；需要稳定回放时，应记录实际返回的模型版本，并在服务支持的情况下固定版本。中文效果也应单独评估。
@@ -236,7 +242,7 @@ print(route(answer))  # billing_queue
 
 这段代码只负责低风险的工单分流。它没有根据“用户要求退款”直接执行退款，因为**表达意图、符合退款条件、具备执行授权，是三个不同判断**。
 
-真实 API 的各个答案放在顶层 `answers` 对象中，使用请求里定义的 `team`、`impact` 等问题名作为键。运行前面的 curl 后，可以接着读取保存的响应，并调用同一个 `route` 函数：
+真实 API 的各个答案放在顶层 `answers` 对象中，使用请求里定义的 `team`、`impact` 等问题名作为键。前面的命令成功后，可以接着读取保存的响应，并调用同一个 `route` 函数。若请求失败，上一次成功的文件仍会保留，应跳过本轮分流。
 
 ```python
 import json

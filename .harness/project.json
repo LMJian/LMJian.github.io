@@ -43,6 +43,19 @@
         "_site"
       ]
     },
+    "blog-http": {
+      "argv": [
+        "python3",
+        "scripts/check_site_http.py",
+        "_site"
+      ]
+    },
+    "jev-transport": {
+      "argv": [
+        "python3",
+        "scripts/check_jev_transport.py"
+      ]
+    },
     "holiday-output": {
       "argv": [
         "python3",
@@ -75,6 +88,8 @@
       "holiday-isolation",
       "blog-build",
       "blog-output",
+      "blog-http",
+      "jev-transport",
       "holiday-output",
       "homepage",
       "lastmod"

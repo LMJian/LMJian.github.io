@@ -14,6 +14,7 @@ class Page(HTMLParser):
         self.ids = set()
         self.refs = []
         self.main_refs = []
+        self.image_refs = []
         self.nav_icons = []
         self.lazy_images = []
         self.in_main = False
@@ -35,8 +36,10 @@ class Page(HTMLParser):
             self.main_refs.append(attrs["href"])
         if attrs.get("id"):
             self.ids.add(attrs["id"])
-        if tag == "img" and attrs.get("loading") == "lazy":
-            self.lazy_images.append(attrs)
+        if tag == "img":
+            self.image_refs.extend(attrs[key] for key in ("src", "data-src") if attrs.get(key))
+            if attrs.get("loading") == "lazy":
+                self.lazy_images.append(attrs)
         for key in ("href", "src", "data-src"):
             if attrs.get(key):
                 self.refs.append(attrs[key])

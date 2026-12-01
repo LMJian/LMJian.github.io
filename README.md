@@ -39,6 +39,7 @@ python3 scripts/package_codex_context_demo.py --check
 python3 examples/codex-context-memory/examples/context_demo.py
 python3 scripts/package_jev_demo.py --check
 python3 examples/jev/examples/decision_demo.py
+python3 scripts/check_jev_transport.py
 python3 scripts/package_prompt_engineering_demo.py --check
 python3 scripts/package_agent_learning_demos.py --check
 python3 scripts/package_llm_overview_demo.py --check
@@ -49,6 +50,7 @@ bundle exec ruby scripts/check_home.rb
 bundle exec ruby scripts/check_lastmod.rb
 JEKYLL_ENV=production bundle exec jekyll build
 python3 scripts/check_site.py _site
+python3 scripts/check_site_http.py _site
 python3 scripts/check_holidays.py --site _site
 ```
 
