@@ -196,7 +196,16 @@ python3 scripts/package_llm_overview_demo.py --check
 
 LangGraph 文章的示例位于 `examples/langgraph/`，配图位于 `assets/img/posts/langgraph/`。修改文章、示例或配图后，用 `python3 scripts/package_agent_learning_demos.py` 重新生成 `assets/downloads/langgraph-demo.zip`。解压后按离线正文安装示例依赖和运行代码。
 
-GitHub Actions 会检查十个下载包与源文件是否一致，并运行提示词工程、Personal Agent 和 REA 的最小教学示例。
+构建站点后，可以在安装了示例依赖的 Python 环境中验证文章下载入口和包内代码。
+
+```bash
+python -m pip install -r examples/langgraph/examples/requirements.txt
+python scripts/check_langgraph_download.py _site
+```
+
+如果把示例依赖装在单独的虚拟环境中，可以用 `LANGGRAPH_PYTHON` 指定该环境的 Python，Harness 会用它运行 ZIP 内的脚本。
+
+GitHub Actions 会检查十个下载包与源文件是否一致，运行提示词工程、Personal Agent 和 REA 的最小教学示例，并通过 HTTP 下载和运行 LangGraph 示例。
 
 ## 部署
 

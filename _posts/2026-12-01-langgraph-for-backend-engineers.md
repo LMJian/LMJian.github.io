@@ -202,6 +202,8 @@ def main():
         graph = build_graph(saver)
         snapshot = graph.get_state(config)
         if args.action == "status":
+            if not snapshot.values:
+                parser.error("工单不存在，请先提交")
             print("next:", snapshot.next, "state:", snapshot.values)
             print("history:", [s.next for s in graph.get_state_history(config)])
         elif args.action == "submit":
@@ -232,7 +234,7 @@ python examples/02_review_and_resume.py tickets.sqlite T-200 approve --coupon-va
 python examples/02_review_and_resume.py tickets.sqlite T-200 status
 ```
 
-提交时建议金额是 20 元。第一次查询会看到 `next: ('review',)`。改为 10 元后批准，再次查询会看到 `next: ()`、`status='approved'` 和 `coupon_value=10`。省略 `--coupon-value` 会按原金额批准。可以另交一条 `T-201`，用 `reject` 观察拒绝。
+提交时建议金额是 20 元。第一次查询会看到 `next: ('review',)`。改为 10 元后批准，再次查询会看到 `next: ()`、`status='approved'` 和 `coupon_value=10`。查询从未提交的工单时，脚本会提示工单不存在并以非零状态退出。省略 `--coupon-value` 会按原金额批准。可以另交一条 `T-201`，用 `reject` 观察拒绝。
 
 示例仅在收到明确批准时应用修改，并把金额限定为 10、20 或 30 元。生产审批接口应先确认审核人权限，再把校验后的决定交给图。真正发券时，由审核之后的独立节点读取已批准金额并调用业务 API。
 

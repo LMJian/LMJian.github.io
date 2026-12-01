@@ -56,6 +56,8 @@ def main():
         graph = build_graph(saver)
         snapshot = graph.get_state(config)
         if args.action == "status":
+            if not snapshot.values:
+                parser.error("工单不存在，请先提交")
             print("next:", snapshot.next, "state:", snapshot.values)
             print("history:", [s.next for s in graph.get_state_history(config)])
         elif args.action == "submit":

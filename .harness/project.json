@@ -50,6 +50,13 @@
         "_site"
       ]
     },
+    "langgraph-download": {
+      "argv": [
+        "python3",
+        "scripts/check_langgraph_download.py",
+        "_site"
+      ]
+    },
     "jev-transport": {
       "argv": [
         "python3",
@@ -89,6 +96,7 @@
       "blog-build",
       "blog-output",
       "blog-http",
+      "langgraph-download",
       "jev-transport",
       "holiday-output",
       "homepage",
