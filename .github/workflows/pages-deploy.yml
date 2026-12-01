@@ -100,6 +100,7 @@ jobs:
         run: |
           python3 scripts/check_site.py _site "$PAGES_BASE_PATH"
           python3 scripts/check_site_http.py _site "$PAGES_BASE_PATH"
+          python3 scripts/check_llm_internals_download.py _site "$PAGES_BASE_PATH"
 
       - name: Run the downloaded LangGraph examples
         env:

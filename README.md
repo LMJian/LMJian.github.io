@@ -205,7 +205,11 @@ python scripts/check_langgraph_download.py _site
 
 如果把示例依赖装在单独的虚拟环境中，可以用 `LANGGRAPH_PYTHON` 指定该环境的 Python，Harness 会用它运行 ZIP 内的脚本。
 
-GitHub Actions 会检查十个下载包与源文件是否一致，运行提示词工程、Personal Agent 和 REA 的最小教学示例，并通过 HTTP 下载和运行 LangGraph 示例。
+LLM 架构、微调与部署文章的示例在 `examples/llm-internals/`，配图在 `assets/img/posts/llm-internals/`。改动正文、配图或示例后，用 `python3 scripts/package_agent_learning_demos.py` 重新生成 `assets/downloads/llm-internals-demo.zip`。解压后按离线正文安装依赖并运行四个示例。
+
+构建后用 `python3 scripts/check_llm_internals_download.py _site` 走一遍文章下载和 HTTP 示例。加上 `--cpu-python` 并指定已安装示例依赖的 Python，还会运行包内的三个 CPU 实验。
+
+GitHub Actions 会检查十一个下载包与源文件是否一致，运行提示词工程、Personal Agent 和 REA 的最小教学示例，并通过 HTTP 下载和执行 LangGraph 示例与 LLM 冒烟示例。
 
 ## 部署
 

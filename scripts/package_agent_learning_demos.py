@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build and check the agent and workflow learning packages."""
+"""Build and check the article learning packages defined below."""
 import argparse
 from io import BytesIO
 import json
@@ -15,6 +15,12 @@ LANGGRAPH_EXAMPLES = (
     "04_cache_retry_stream.py",
     "04b_messages_stream.py",
     "05_bounded_loop.py",
+)
+LLM_INTERNALS_EXAMPLES = (
+    "01_attention_cache.py",
+    "02_tiny_sft_dpo.py",
+    "03_lora.py",
+    "04_serve_smoke.py",
 )
 PACKAGES = {
     "personal-agent": {
@@ -46,6 +52,23 @@ PACKAGES = {
         ),
         "links": {name: f"examples/{name}" for name in LANGGRAPH_EXAMPLES},
         "inline_examples": LANGGRAPH_EXAMPLES,
+    },
+    "llm-internals": {
+        "article": "llm-internals-for-backend-engineers.md",
+        "date": (2026, 12, 1),
+        "images": (
+            "decoder-loop.png", "rope-relative.png", "prefill-decode.png",
+            "attention-heads.png", "sft-label-mask.png", "training-objectives.png",
+            "training-memory.png", "lora-adapter.png", "paged-kv.png",
+            "continuous-batching.png",
+        ),
+        "files": (
+            "coverage.md", "examples/requirements.txt",
+            *(f"examples/{name}" for name in LLM_INTERNALS_EXAMPLES),
+        ),
+        "links": {name: f"examples/{name}" for name in LLM_INTERNALS_EXAMPLES},
+        "inline_examples": LLM_INTERNALS_EXAMPLES,
+        "inline_math": True,
     },
 }
 
@@ -85,6 +108,9 @@ def offline_article(name, config):
     )
     if "{{" in body or "{%" in body:
         raise ValueError("Unconverted Liquid markup in offline article")
+    if config.get("inline_math"):
+        # Kramdown uses double dollars for inline math. Keep display block delimiters.
+        body = re.sub(r"\$\$([^$\n]+)\$\$", r"$\1$", body)
     if "inline_examples" in config:
         blocks = re.findall(r"^```python\n(.*?)^```[ \t]*$", body, re.M | re.S)
         scripts = [

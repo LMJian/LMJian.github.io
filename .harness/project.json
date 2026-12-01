@@ -57,6 +57,13 @@
         "_site"
       ]
     },
+    "llm-internals-download": {
+      "argv": [
+        "python3",
+        "scripts/check_llm_internals_download.py",
+        "_site"
+      ]
+    },
     "jev-transport": {
       "argv": [
         "python3",
@@ -97,6 +104,7 @@
       "blog-output",
       "blog-http",
       "langgraph-download",
+      "llm-internals-download",
       "jev-transport",
       "holiday-output",
       "homepage",
