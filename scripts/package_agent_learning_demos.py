@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build/check the Personal Agent and REA learning packages from site sources."""
+"""Build and check the agent and workflow learning packages."""
 import argparse
 from io import BytesIO
 import json
@@ -8,6 +8,14 @@ import re
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 ROOT = Path(__file__).resolve().parents[1]
+LANGGRAPH_EXAMPLES = (
+    "01_ticket_flow.py",
+    "02_review_and_resume.py",
+    "03_failure_resume.py",
+    "04_cache_retry_stream.py",
+    "04b_messages_stream.py",
+    "05_bounded_loop.py",
+)
 PACKAGES = {
     "personal-agent": {
         "article": "personal-agent-for-backend-engineers.md",
@@ -25,11 +33,30 @@ PACKAGES = {
         ),
         "links": {"app.js": "examples/owned-app/app.js", "check-demo.mjs": "examples/check-demo.mjs"},
     },
+    "langgraph": {
+        "article": "langgraph-for-backend-engineers.md",
+        "date": (2026, 12, 1),
+        "images": (
+            "ticket-flow.png", "state-schemas.png", "pregel-superstep.png",
+            "checkpoint-resume.png", "parallel-recovery.png", "bounded-loop.png",
+        ),
+        "files": (
+            "coverage.md", "examples/requirements.txt",
+            *(f"examples/{name}" for name in LANGGRAPH_EXAMPLES),
+        ),
+        "links": {name: f"examples/{name}" for name in LANGGRAPH_EXAMPLES},
+        "inline_examples": LANGGRAPH_EXAMPLES,
+    },
 }
 
 
+def article_date(config):
+    return config.get("date", (2026, 10, 23))
+
+
 def post_path(config):
-    return ROOT / "_posts" / ("2026-10-23-" + config["article"])
+    year, month, day = article_date(config)
+    return ROOT / "_posts" / f"{year:04d}-{month:02d}-{day:02d}-{config['article']}"
 
 
 def offline_article(name, config):
@@ -58,6 +85,14 @@ def offline_article(name, config):
     )
     if "{{" in body or "{%" in body:
         raise ValueError("Unconverted Liquid markup in offline article")
+    if "inline_examples" in config:
+        blocks = re.findall(r"^```python\n(.*?)^```[ \t]*$", body, re.M | re.S)
+        scripts = [
+            (ROOT / "examples" / name / "examples" / filename).read_text(encoding="utf-8")
+            for filename in config["inline_examples"]
+        ]
+        if blocks != scripts:
+            raise ValueError(f"{name} article code does not match the runnable examples")
     return ("# " + title + "\n\n" + body.lstrip()).encode("utf-8")
 
 
@@ -77,7 +112,7 @@ def package(name, config):
     buffer = BytesIO()
     with ZipFile(buffer, "w") as archive:
         for filename, payload in files:
-            info = ZipInfo(f"{name}-demo/{filename}", (2026, 10, 23, 0, 0, 0))
+            info = ZipInfo(f"{name}-demo/{filename}", (*article_date(config), 0, 0, 0))
             info.create_system = 3
             info.compress_type = ZIP_DEFLATED
             info.external_attr = 0o100644 << 16

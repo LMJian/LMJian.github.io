@@ -194,7 +194,9 @@ python3 scripts/package_llm_overview_demo.py --check
 下载包 `assets/downloads/llm-overview-demo.zip` 包含离线 Markdown 和 4 个可运行示例。
 前三个示例只需 Python 3.10+。MCP 示例的依赖安装和执行方式见文章第 9 节。
 
-GitHub Actions 会检查九个下载包与源文件是否一致，并运行提示词工程、Personal Agent 和 REA 的最小教学示例。
+LangGraph 文章的示例位于 `examples/langgraph/`，配图位于 `assets/img/posts/langgraph/`。修改文章、示例或配图后，用 `python3 scripts/package_agent_learning_demos.py` 重新生成 `assets/downloads/langgraph-demo.zip`。解压后按离线正文安装示例依赖和运行代码。
+
+GitHub Actions 会检查十个下载包与源文件是否一致，并运行提示词工程、Personal Agent 和 REA 的最小教学示例。
 
 ## 部署
 
