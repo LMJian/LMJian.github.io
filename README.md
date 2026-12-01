@@ -41,6 +41,7 @@ python3 scripts/package_jev_demo.py --check
 python3 examples/jev/examples/decision_demo.py
 python3 scripts/package_prompt_engineering_demo.py --check
 python3 scripts/package_agent_learning_demos.py --check
+python3 scripts/package_llm_overview_demo.py --check
 node examples/rea/examples/check-demo.mjs
 python3 scripts/check_holidays.py
 bundle exec ruby scripts/check_holiday_isolation.rb
@@ -180,7 +181,18 @@ Personal Agent 的状态恢复示例按 `examples/personal-agent/README.md` 在�
 修改文章、源码或图片后，应重新生成 ZIP；离线正文从站点文章生成。
 REA 的业务示例测试不等于 REA CLI/MCP 或各原生后端已完成实测。
 
-GitHub Actions 会检查八个下载包与源文件是否一致，并运行提示词工程、Personal Agent 和 REA 的最小教学示例。
+大模型入门文章的示例位于 `examples/llm-overview/`，7 张配图位于
+`assets/img/posts/llm-overview/`。修改文章、示例、配图或知识点核对后，重新生成下载包。
+
+```bash
+python3 scripts/package_llm_overview_demo.py
+python3 scripts/package_llm_overview_demo.py --check
+```
+
+下载包 `assets/downloads/llm-overview-demo.zip` 包含离线 Markdown 和 4 个可运行示例。
+前三个示例只需 Python 3.10+。MCP 示例的依赖安装和执行方式见文章第 9 节。
+
+GitHub Actions 会检查九个下载包与源文件是否一致，并运行提示词工程、Personal Agent 和 REA 的最小教学示例。
 
 ## 部署
 
