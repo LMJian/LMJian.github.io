@@ -34,6 +34,11 @@ RAG_EVALUATION_EXAMPLES = (
     "02_model_contract.py",
     "03_eval_report.py",
 )
+MULTIMODAL_EXAMPLES = (
+    "01_vit_clip.py",
+    "02_caption_prefix.py",
+    "03_tiny_diffusion.py",
+)
 PACKAGES = {
     "personal-agent": {
         "article": "personal-agent-for-backend-engineers.md",
@@ -110,6 +115,22 @@ PACKAGES = {
             *(f"examples/{name}" for name in RAG_EVALUATION_EXAMPLES),
         ),
         "links": {name: f"examples/{name}" for name in RAG_EVALUATION_EXAMPLES},
+    },
+    "multimodal-engineering": {
+        "article": "multimodal-for-backend-engineers.md",
+        "date": (2026, 12, 2),
+        "images": (
+            "multimodal-tasks.png", "vit-patches.png", "clip-matrix.png",
+            "clipcap-prefix.png", "vlm-data-flow.png", "diffusion-process.png",
+            "ddpm-train-sample.png", "unet-denoiser.png", "diffusion-guidance-result.png",
+            "image-generation-paths.png",
+        ),
+        "files": (
+            "coverage.md", "examples/requirements.txt",
+            *(f"examples/{name}" for name in MULTIMODAL_EXAMPLES),
+        ),
+        "links": {name: f"examples/{name}" for name in MULTIMODAL_EXAMPLES},
+        "inline_math": True,
     },
 }
 
