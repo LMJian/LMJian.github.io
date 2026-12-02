@@ -209,7 +209,7 @@ LLM 架构、微调与部署文章的示例在 `examples/llm-internals/`，配�
 
 构建后用 `python3 scripts/check_llm_internals_download.py _site` 走一遍文章下载和 HTTP 示例。加上 `--cpu-python` 并指定已安装示例依赖的 Python，还会运行包内的三个 CPU 实验。
 
-强化学习与多模态文章的示例在 `examples/rl-multimodal/`，11 张配图在 `assets/img/posts/rl-multimodal/`。改动正文、配图或示例后，用 `python3 scripts/package_agent_learning_demos.py` 重新生成 `assets/downloads/rl-multimodal-demo.zip`。在解压目录按离线正文安装依赖并运行 5 个 CPU 示例。
+强化学习与 LLM 对齐文章的示例在 `examples/rl-multimodal/`。用 `python3 scripts/package_agent_learning_demos.py` 生成 `assets/downloads/rl-multimodal-demo.zip`，包内有 4 张配图和 3 个 CPU 示例。原文的视觉模型和图像生成章节指向多模态专篇。
 
 RAG 评估与部署文章的示例和 CSV 样本在 `examples/rag-evaluation-and-deployment/`，6 张配图在 `assets/img/posts/rag-evaluation-and-deployment/`。修改正文、配图或示例后，用 `python3 scripts/package_agent_learning_demos.py` 重新生成 `assets/downloads/rag-evaluation-and-deployment-demo.zip`。包内三个示例只需要 Python 3.10 或更新版本的标准库。
 

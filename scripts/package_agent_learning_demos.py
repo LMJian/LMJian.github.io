@@ -25,8 +25,6 @@ LLM_INTERNALS_EXAMPLES = (
 RL_MULTIMODAL_EXAMPLES = (
     "01_tiny_ppo.py",
     "02_alignment_losses.py",
-    "03_vision_alignment.py",
-    "04_tiny_diffusion.py",
     "05_kv_cache.py",
 )
 RAG_EVALUATION_EXAMPLES = (
@@ -92,15 +90,17 @@ PACKAGES = {
         "date": (2026, 12, 2),
         "images": (
             "rl-trajectory.png", "ppo-clipping.png", "ppo-rollout.png",
-            "alignment-paths.png", "vit-patches.png", "clip-matrix.png",
-            "clipcap-prefix.png", "diffusion-process.png", "unet-denoiser.png",
-            "diffusion-guidance-result.png", "image-generation-paths.png",
+            "alignment-paths.png",
         ),
         "files": (
             "coverage.md", "examples/requirements.txt",
             *(f"examples/{name}" for name in RL_MULTIMODAL_EXAMPLES),
         ),
         "links": {f"完整脚本 {name}": f"examples/{name}" for name in RL_MULTIMODAL_EXAMPLES},
+        "online_links": {
+            "{{ '/posts/multimodal-for-backend-engineers/' | relative_url }}":
+                "https://lmjian.github.io/posts/multimodal-for-backend-engineers/",
+        },
         "inline_math": True,
     },
     "rag-evaluation-and-deployment": {
@@ -164,6 +164,8 @@ def offline_article(name, config):
         if body.count(source) != 1:
             raise ValueError(f"Expected one source-file link: {label}")
         body = body.replace(source, f"[{label}]({path})")
+    for source, url in config.get("online_links", {}).items():
+        body = body.replace(source, url)
     body = body.replace(
         "下载学习包并解压后，在离线 Markdown 所在目录运行完整文件：",
         "在文章目录下运行完整文件：",
