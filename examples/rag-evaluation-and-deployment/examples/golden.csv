@@ -1,0 +1,7 @@
+case_id,user_input,expected_behavior,reference_context_ids
+return-42,PX-42 的退货期限和凭证是什么？,answer,return-v2|proof-v2
+bad-42,PX-42 的退货期限和凭证是什么？,answer,return-v2|proof-v2
+missing-42,PX-42 支持跨境退货吗？,insufficient_evidence,
+unlabeled-42,PX-42 怎么退货？,,
+query-timeout-42,PX-42 怎么退货？,answer,return-v2|proof-v2
+judge-timeout-42,PX-42 怎么退货？,answer,return-v2|proof-v2

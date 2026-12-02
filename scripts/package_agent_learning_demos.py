@@ -29,6 +29,11 @@ RL_MULTIMODAL_EXAMPLES = (
     "04_tiny_diffusion.py",
     "05_kv_cache.py",
 )
+RAG_EVALUATION_EXAMPLES = (
+    "01_eval_retrieval.py",
+    "02_model_contract.py",
+    "03_eval_report.py",
+)
 PACKAGES = {
     "personal-agent": {
         "article": "personal-agent-for-backend-engineers.md",
@@ -92,6 +97,19 @@ PACKAGES = {
         ),
         "links": {f"完整脚本 {name}": f"examples/{name}" for name in RL_MULTIMODAL_EXAMPLES},
         "inline_math": True,
+    },
+    "rag-evaluation-and-deployment": {
+        "article": "rag-evaluation-and-deployment-for-backend-engineers.md",
+        "date": (2026, 12, 2),
+        "images": (
+            "rag-pipeline.png", "context-precision-rank.png", "bad-case-trace.png",
+            "graph-evidence.png", "spec-workflow.png", "deployment-topology.png",
+        ),
+        "files": (
+            "coverage.md", "examples/golden.csv", "examples/query-traces.csv",
+            *(f"examples/{name}" for name in RAG_EVALUATION_EXAMPLES),
+        ),
+        "links": {name: f"examples/{name}" for name in RAG_EVALUATION_EXAMPLES},
     },
 }
 

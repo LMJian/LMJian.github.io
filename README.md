@@ -211,7 +211,9 @@ LLM 架构、微调与部署文章的示例在 `examples/llm-internals/`，配�
 
 强化学习与多模态文章的示例在 `examples/rl-multimodal/`，11 张配图在 `assets/img/posts/rl-multimodal/`。改动正文、配图或示例后，用 `python3 scripts/package_agent_learning_demos.py` 重新生成 `assets/downloads/rl-multimodal-demo.zip`。在解压目录按离线正文安装依赖并运行 5 个 CPU 示例。
 
-GitHub Actions 会检查十二个下载包与源文件是否一致，运行提示词工程、Personal Agent 和 REA 的最小教学示例，并通过 HTTP 下载和执行 LangGraph 示例与 LLM 冒烟示例。
+RAG 评估与部署文章的示例和 CSV 样本在 `examples/rag-evaluation-and-deployment/`，6 张配图在 `assets/img/posts/rag-evaluation-and-deployment/`。修改正文、配图或示例后，用 `python3 scripts/package_agent_learning_demos.py` 重新生成 `assets/downloads/rag-evaluation-and-deployment-demo.zip`。包内三个示例只需要 Python 3.10 或更新版本的标准库。
+
+GitHub Actions 会检查十三个下载包与源文件是否一致，运行提示词工程、Personal Agent 和 REA 的最小教学示例，并通过 HTTP 下载和执行 LangGraph 示例与 LLM 冒烟示例。
 
 ## 部署
 

@@ -1,0 +1,7 @@
+case_id,query_status,observed_behavior,context_ids,judge_score
+return-42,ok,answer,return-v2|proof-v2,0.91
+bad-42,ok,answer,shipping-v2|return-v2,0.84
+missing-42,ok,insufficient_evidence,,
+unlabeled-42,ok,answer,return-v2,
+query-timeout-42,timeout,,,
+judge-timeout-42,ok,answer,return-v2|proof-v2,NaN
