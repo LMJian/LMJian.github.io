@@ -209,7 +209,9 @@ LLM 架构、微调与部署文章的示例在 `examples/llm-internals/`，配�
 
 构建后用 `python3 scripts/check_llm_internals_download.py _site` 走一遍文章下载和 HTTP 示例。加上 `--cpu-python` 并指定已安装示例依赖的 Python，还会运行包内的三个 CPU 实验。
 
-GitHub Actions 会检查十一个下载包与源文件是否一致，运行提示词工程、Personal Agent 和 REA 的最小教学示例，并通过 HTTP 下载和执行 LangGraph 示例与 LLM 冒烟示例。
+强化学习与多模态文章的示例在 `examples/rl-multimodal/`，11 张配图在 `assets/img/posts/rl-multimodal/`。改动正文、配图或示例后，用 `python3 scripts/package_agent_learning_demos.py` 重新生成 `assets/downloads/rl-multimodal-demo.zip`。在解压目录按离线正文安装依赖并运行 5 个 CPU 示例。
+
+GitHub Actions 会检查十二个下载包与源文件是否一致，运行提示词工程、Personal Agent 和 REA 的最小教学示例，并通过 HTTP 下载和执行 LangGraph 示例与 LLM 冒烟示例。
 
 ## 部署
 

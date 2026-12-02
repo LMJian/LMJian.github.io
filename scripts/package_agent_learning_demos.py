@@ -22,6 +22,13 @@ LLM_INTERNALS_EXAMPLES = (
     "03_lora.py",
     "04_serve_smoke.py",
 )
+RL_MULTIMODAL_EXAMPLES = (
+    "01_tiny_ppo.py",
+    "02_alignment_losses.py",
+    "03_vision_alignment.py",
+    "04_tiny_diffusion.py",
+    "05_kv_cache.py",
+)
 PACKAGES = {
     "personal-agent": {
         "article": "personal-agent-for-backend-engineers.md",
@@ -68,6 +75,22 @@ PACKAGES = {
         ),
         "links": {name: f"examples/{name}" for name in LLM_INTERNALS_EXAMPLES},
         "inline_examples": LLM_INTERNALS_EXAMPLES,
+        "inline_math": True,
+    },
+    "rl-multimodal": {
+        "article": "rl-multimodal-for-backend-engineers.md",
+        "date": (2026, 12, 2),
+        "images": (
+            "rl-trajectory.png", "ppo-clipping.png", "ppo-rollout.png",
+            "alignment-paths.png", "vit-patches.png", "clip-matrix.png",
+            "clipcap-prefix.png", "diffusion-process.png", "unet-denoiser.png",
+            "diffusion-guidance-result.png", "image-generation-paths.png",
+        ),
+        "files": (
+            "coverage.md", "examples/requirements.txt",
+            *(f"examples/{name}" for name in RL_MULTIMODAL_EXAMPLES),
+        ),
+        "links": {f"完整脚本 {name}": f"examples/{name}" for name in RL_MULTIMODAL_EXAMPLES},
         "inline_math": True,
     },
 }
