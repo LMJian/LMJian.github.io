@@ -40,6 +40,10 @@ jobs:
           python3 scripts/package_prompt_engineering_demo.py --check
           python3 scripts/package_agent_learning_demos.py --check
           python3 scripts/package_llm_overview_demo.py --check
+          python3 scripts/package_hermes_agent_guide.py --check
+          python3 examples/hermes-agent/examples/agent_loop.py
+          printf '{}' | python3 examples/hermes-agent/examples/audit_hook.py
+          python3 examples/hermes-agent/examples/evidence_check.py
 
       - name: Setup Node for REA teaching example
         uses: actions/setup-node@v4
@@ -100,6 +104,8 @@ jobs:
         run: |
           python3 scripts/check_site.py _site "$PAGES_BASE_PATH"
           python3 scripts/check_site_http.py _site "$PAGES_BASE_PATH"
+          python3 scripts/check_hermes_download.py _site "$PAGES_BASE_PATH"
+          python3 scripts/check_hermes_regressions.py
           python3 scripts/check_llm_internals_download.py _site "$PAGES_BASE_PATH"
 
       - name: Run the downloaded LangGraph examples

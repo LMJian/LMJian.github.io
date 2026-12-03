@@ -34,7 +34,9 @@
         "exec",
         "jekyll",
         "build"
-      ]
+      ],
+      "tier": "critical",
+      "proof": "build"
     },
     "blog-output": {
       "argv": [
@@ -93,6 +95,60 @@
         "ruby",
         "scripts/check_lastmod.rb"
       ]
+    },
+    "hermes-e2e": {
+      "argv": [
+        "python3",
+        "scripts/check_hermes_download.py",
+        "_site"
+      ],
+      "tier": "critical",
+      "proof": "runtime",
+      "budget": {
+        "workload": {
+          "article_count": 1,
+          "figure_count": 10,
+          "example_count": 3
+        },
+        "metrics": {
+          "http.requests": {
+            "area": "io",
+            "unit": "requests",
+            "max": 16
+          },
+          "package.entries": {
+            "area": "loops",
+            "unit": "entries",
+            "max": 16
+          },
+          "package.bytes": {
+            "area": "data_size",
+            "unit": "bytes",
+            "max": 2000000
+          }
+        },
+        "inputs": [
+          "_site/posts/hermes-agent-for-backend-engineers/index.html",
+          "_site/assets/downloads/hermes-agent-guide.zip"
+        ]
+      }
+    },
+    "hermes-packaging": {
+      "argv": [
+        "python3",
+        "scripts/package_hermes_agent_guide.py",
+        "--check"
+      ],
+      "tier": "packaging",
+      "proof": "artifact"
+    },
+    "hermes-regressions": {
+      "argv": [
+        "python3",
+        "scripts/check_hermes_regressions.py"
+      ],
+      "tier": "regression",
+      "proof": "component"
     }
   },
   "stage_checks": {
@@ -101,6 +157,7 @@
       "git-hygiene",
       "holiday-isolation",
       "blog-build",
+      "hermes-e2e",
       "blog-output",
       "blog-http",
       "langgraph-download",
@@ -108,7 +165,9 @@
       "jev-transport",
       "holiday-output",
       "homepage",
-      "lastmod"
+      "lastmod",
+      "hermes-packaging",
+      "hermes-regressions"
     ],
     "integration": []
   },

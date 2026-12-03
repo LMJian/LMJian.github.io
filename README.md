@@ -43,6 +43,7 @@ python3 scripts/check_jev_transport.py
 python3 scripts/package_prompt_engineering_demo.py --check
 python3 scripts/package_agent_learning_demos.py --check
 python3 scripts/package_llm_overview_demo.py --check
+python3 scripts/package_hermes_agent_guide.py --check
 node examples/rea/examples/check-demo.mjs
 python3 scripts/check_holidays.py
 bundle exec ruby scripts/check_holiday_isolation.rb
@@ -51,6 +52,7 @@ bundle exec ruby scripts/check_lastmod.rb
 JEKYLL_ENV=production bundle exec jekyll build
 python3 scripts/check_site.py _site
 python3 scripts/check_site_http.py _site
+python3 scripts/check_hermes_download.py _site
 python3 scripts/check_holidays.py --site _site
 ```
 
@@ -215,7 +217,21 @@ RAG 评估与部署文章的示例和 CSV 样本在 `examples/rag-evaluation-and
 
 多模态工程入门的示例在 `examples/multimodal-engineering/`，10 张配图在 `assets/img/posts/multimodal-engineering/`。修改正文、示例或配图后，用 `python3 scripts/package_agent_learning_demos.py` 重新生成 `assets/downloads/multimodal-engineering-demo.zip`。解压后按离线正文安装依赖并运行 3 个 CPU 示例。
 
-GitHub Actions 会检查十四个下载包与源文件是否一致，运行提示词工程、Personal Agent 和 REA 的最小教学示例，并通过 HTTP 下载和执行 LangGraph 示例与 LLM 冒烟示例。
+Hermes Agent 文章位于 `_posts/2026-12-03-hermes-agent-for-backend-engineers.md`，三个标准库示例和配图源程序位于 `examples/hermes-agent/`，10 张配图位于 `assets/img/posts/hermes-agent/`。
+
+```bash
+python3 scripts/package_hermes_agent_guide.py
+python3 scripts/package_hermes_agent_guide.py --check
+python3 examples/hermes-agent/examples/agent_loop.py
+printf '{}' | python3 examples/hermes-agent/examples/audit_hook.py
+python3 examples/hermes-agent/examples/evidence_check.py
+```
+
+打包命令从站点文章生成独立 Markdown 和 `assets/downloads/hermes-agent-guide.zip`，检查正文代码与示例文件一致。修改正文、示例、配图或覆盖记录后，重新生成并检查两个下载文件。
+
+构建后运行 `python3 scripts/check_hermes_download.py _site`，检查首页、归档、搜索、10 张配图与下载入口，并解压实际下载的 ZIP 运行三个示例。上线后可增加 `--origin https://lmjian.github.io` 验证公网内容与本次构建一致。
+
+GitHub Actions 会检查十五个下载包与源文件是否一致，运行提示词工程、Personal Agent、REA 和 Hermes 的最小教学示例，并通过 HTTP 下载和执行 LangGraph 示例与 LLM 冒烟示例。
 
 ## 部署
 
