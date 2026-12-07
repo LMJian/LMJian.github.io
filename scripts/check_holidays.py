@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate the published holiday contract and the official 2026 date oracle."""
+"""Validate the published holiday contract and the official date oracles."""
 import argparse
 import datetime as dt
 import hashlib
@@ -12,6 +12,20 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from threading import Thread
 
 ROOT = Path(__file__).resolve().parents[1]
+
+# Independent oracle transcribed from the State Council notices for each edition.
+OFFICIAL_DATES = {
+    (2026, 1): (
+        [("01-01", "01-03"), ("02-15", "02-23"), ("04-04", "04-06"), ("05-01", "05-05"),
+         ("06-19", "06-21"), ("09-25", "09-27"), ("10-01", "10-07")],
+        ["01-04", "02-14", "02-28", "05-09", "09-20", "10-10"],
+    ),
+    (2027, 1): (
+        [("01-01", "01-03"), ("02-05", "02-13"), ("04-03", "04-05"), ("05-01", "05-05"),
+         ("06-09", "06-09"), ("09-15", "09-15"), ("10-01", "10-07")],
+        ["01-31", "02-14", "05-08", "09-26", "10-09"],
+    ),
+}
 
 
 def validate(root):
@@ -47,23 +61,18 @@ def validate(root):
             assert 1 <= len(item["name"]) <= 40
             seen[item["date"]] = item["kind"]
         assert len(seen) <= 366
-        if year == 2026 and revision == 1:
-            # Independent oracle transcribed from 国办发明电〔2025〕7号.
+        if (year, revision) in OFFICIAL_DATES:
+            ranges, makeup = OFFICIAL_DATES[year, revision]
             rest = set()
-            for start, end in [
-                ("01-01", "01-03"), ("02-15", "02-23"), ("04-04", "04-06"),
-                ("05-01", "05-05"), ("06-19", "06-21"), ("09-25", "09-27"), ("10-01", "10-07")
-            ]:
-                date, last = dt.date.fromisoformat(f"2026-{start}"), dt.date.fromisoformat(f"2026-{end}")
-                while date <= last:
-                    rest.add(date.isoformat())
-                    date += dt.timedelta(days=1)
-            work = {"2026-" + day for day in ["01-04", "02-14", "02-28", "05-09", "09-20", "10-10"]}
+            for start, end in ranges:
+                first = dt.date.fromisoformat(f"{year}-{start}")
+                last = dt.date.fromisoformat(f"{year}-{end}")
+                rest.update((first + dt.timedelta(days=offset)).isoformat() for offset in range((last - first).days + 1))
+            work = {f"{year}-{day}" for day in makeup}
             assert {k for k, v in seen.items() if v == "rest"} == rest
             assert {k for k, v in seen.items() if v == "work"} == work
-            assert len(rest) == 33 and len(work) == 6
         print(f"PASS: {year} revision {revision}, {len(seen)} explicit date overrides, digest verified")
-    assert years, "Do not publish an empty calendar index"
+    assert {year for year, _ in OFFICIAL_DATES} <= years, "missing a required annual dataset"
     # Verify HTTP paths without publishing or contacting an external service.
     # This does not replace live GitHub Pages readback.
     class QuietHandler(SimpleHTTPRequestHandler):
