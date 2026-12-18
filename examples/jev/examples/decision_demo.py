@@ -16,13 +16,16 @@ def softmax(logits, temperature=1.0):
 
 
 def route(answer):
-    selected = answer["choice"]
-    p_selected = answer["probabilities"][selected]
-    if selected == "other" or p_selected < 0.70:
+    selected = answer.get("choice")
+    probabilities = answer.get("probabilities")
+    if selected not in ("billing", "technical") or not isinstance(probabilities, dict):
+        return "human_review"
+    p_selected = probabilities.get(selected)
+    if type(p_selected) not in (int, float) or not 0.70 <= p_selected <= 1:
         return "human_review"
     if p_selected < 0.90:
         return "collect_more_context"
-    return {"billing": "billing_queue", "technical": "technical_queue"}[selected]
+    return f"{selected}_queue"
 
 
 if __name__ == "__main__":

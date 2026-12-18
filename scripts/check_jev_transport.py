@@ -78,14 +78,20 @@ exec "$JEV_CURL" --noproxy 127.0.0.1 "${args[@]}"
             assert run().returncode == 0
             first = saved.read_bytes()
             assert json.loads(first) == SUCCESS
-            consumed = subprocess.check_output(
-                [sys.executable, "decision_demo.py", "--response", "response.json"],
-                cwd=root, text=True, timeout=10,
-            )
-            assert "technical_queue" in consumed
+            def consume():
+                return subprocess.check_output(
+                    [sys.executable, "decision_demo.py", "--response", "response.json"],
+                    cwd=root, text=True, timeout=10,
+                )
+            assert "technical_queue" in consume()
             server.reply = 429
             assert run().returncode != 0
             assert saved.read_bytes() == first, "HTTP 429 overwrote the last usable response"
+            for invalid in (True, float("nan"), 1.1, None):
+                response = json.loads(first)
+                response["answers"]["team"]["probabilities"]["technical"] = invalid
+                saved.write_text(json.dumps(response))
+                assert "human_review" in consume()
             assert {p.name for p in root.iterdir()} == {
                 "request.json", "call_jev.sh", "decision_demo.py", "curl", "response.json",
             }

@@ -114,9 +114,14 @@ def check(root, baseurl):
                 assert archive.namelist() and archive.testzip() is None, path
 
         app = baseurl + "/apps/scrollstitch/"
+        landing = page(app)
+        assert any(urlsplit(ref).hostname == "apps.apple.com"
+                   and urlsplit(ref).path.endswith("/id6837656155")
+                   for ref in landing.main_refs), "Missing Pidan App Store link"
+        get(app + "site.css", "text/css")
         for name in ("support.html", "privacy.html"):
             link = app + name
-            assert link in owned_paths(app, page(app).refs)
+            assert link in owned_paths(app, landing.refs)
             assert app in owned_paths(link, page(link).refs)
 
         folder = baseurl + "/assets/holidays/cn/"

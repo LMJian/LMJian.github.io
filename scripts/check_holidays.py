@@ -33,7 +33,7 @@ def validate(root):
     index_bytes = (folder / "index.json").read_bytes()
     assert len(index_bytes) <= 64 * 1024
     index = json.loads(index_bytes)
-    assert index["schemaVersion"] == 1
+    assert type(index["schemaVersion"]) is int and index["schemaVersion"] == 1
     assert index["region"] == "CN"
     assert 1 <= len(index["years"]) <= 16
     years = set()
@@ -41,36 +41,37 @@ def validate(root):
         year, revision = entry["year"], entry["revision"]
         assert type(year) is int and 2020 <= year <= 2100 and year not in years
         assert type(revision) is int and 1 <= revision <= 1_000_000
+        assert (year, revision) in OFFICIAL_DATES, f"Missing official dates for {year} revision {revision}"
         years.add(year)
         assert entry["file"] == f"{year}.v{revision}.json"
         raw = (folder / entry["file"]).read_bytes()
         assert len(raw) <= 128 * 1024
         assert hashlib.sha256(raw).hexdigest() == entry["sha256"]
         data = json.loads(raw)
+        assert all(type(data[key]) is int for key in ("schemaVersion", "year", "revision"))
         assert (data["schemaVersion"], data["region"], data["year"], data["revision"]) == (1, "CN", year, revision)
         assert data["timeZone"] == "Asia/Shanghai"
         source = urlparse(data["source"]["url"])
         assert source.scheme == "https" and source.hostname and (source.hostname == "gov.cn" or source.hostname.endswith(".gov.cn"))
-        assert 1 <= len(data["source"]["title"]) <= 200
-        assert dt.date.fromisoformat(data["source"]["publishedAt"])
+        title, published = data["source"]["title"], data["source"]["publishedAt"]
+        assert isinstance(title, str) and 1 <= len(title) <= 200
+        assert dt.date.fromisoformat(published).isoformat() == published
         seen = {}
         for item in data["overrides"]:
             date = dt.date.fromisoformat(item["date"])
             assert date.isoformat() == item["date"] and date.year == year
             assert item["date"] not in seen and item["kind"] in ("rest", "work")
-            assert 1 <= len(item["name"]) <= 40
+            assert isinstance(item["name"], str) and 1 <= len(item["name"]) <= 40
             seen[item["date"]] = item["kind"]
-        assert len(seen) <= 366
-        if (year, revision) in OFFICIAL_DATES:
-            ranges, makeup = OFFICIAL_DATES[year, revision]
-            rest = set()
-            for start, end in ranges:
-                first = dt.date.fromisoformat(f"{year}-{start}")
-                last = dt.date.fromisoformat(f"{year}-{end}")
-                rest.update((first + dt.timedelta(days=offset)).isoformat() for offset in range((last - first).days + 1))
-            work = {f"{year}-{day}" for day in makeup}
-            assert {k for k, v in seen.items() if v == "rest"} == rest
-            assert {k for k, v in seen.items() if v == "work"} == work
+        ranges, makeup = OFFICIAL_DATES[year, revision]
+        rest = set()
+        for start, end in ranges:
+            first = dt.date.fromisoformat(f"{year}-{start}")
+            last = dt.date.fromisoformat(f"{year}-{end}")
+            rest.update((first + dt.timedelta(days=offset)).isoformat() for offset in range((last - first).days + 1))
+        work = {f"{year}-{day}" for day in makeup}
+        assert {k for k, v in seen.items() if v == "rest"} == rest
+        assert {k for k, v in seen.items() if v == "work"} == work
         print(f"PASS: {year} revision {revision}, {len(seen)} explicit date overrides, digest verified")
     assert {year for year, _ in OFFICIAL_DATES} <= years, "missing a required annual dataset"
     # Verify HTTP paths without publishing or contacting an external service.

@@ -67,38 +67,10 @@ github:
 # 主题模式：空=跟随系统, dark=暗黑, light=明亮
 theme_mode:
 
-# 主题色
-theme_color:
-  light: "#1f8fff"
-  dark: "#1f8fff"
-
-# 代码高亮主题
-code_lint:
-  all: true
-
-# ==============================
-# 功能开关
-# ==============================
-# 搜索
-search: true
-
 # 文章目录
 toc: true
 
-# 相关文章推荐
-related_posts: true
-
-# 文章更新时间显示
-last_modified_at: true
-
-# 面包屑导航
-breadcrumb: true
-
-# 返回顶部按钮
-back_to_top: true
-
-# 阅读进度条
-read_time: true
+# 预计阅读时间
 words_per_minute: 300
 
 # ==============================
@@ -160,7 +132,6 @@ defaults:
       layout: post
       comments: false
       toc: true
-      breadcrumb: true
   - scope:
       path: ""
       type: tabs
@@ -168,7 +139,6 @@ defaults:
       layout: page
       permalink: /:title/
       dynamic_title: true
-      breadcrumb: true
 
 # ==============================
 # 分类与标签归档

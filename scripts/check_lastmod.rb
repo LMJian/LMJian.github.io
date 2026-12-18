@@ -17,7 +17,7 @@ Dir.mktmpdir("blog-lastmod-") do |root|
   path = File.join(root, "post.md")
   File.write(path, "first\n")
   git(root, "add", "post.md")
-  git(root, "-c", "commit.gpgsign=false", "commit", "-qm", "first")
+  git(root, "-c", "commit.gpgsign=false", "commit", "--date=2020-01-01T00:00:00Z", "-qm", "first")
   post = Struct.new(:site, :path, :data).new(Struct.new(:source).new(root), path, {})
   Jekyll::Hooks.trigger(:posts, :post_init, post)
   raise "First commit should not show an update date" if post.data["last_modified_at"]

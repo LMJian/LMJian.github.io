@@ -2,6 +2,7 @@
 import json
 import sys
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 state_file = Path(sys.argv[1] if len(sys.argv) > 1 else "task-state.json")
 task_id = "daily-brief:2026-10-23"
@@ -18,8 +19,9 @@ else:
         "draft": draft,
         "next_action": "发送前展示收件人和正文，等待人工批准",
     }
-    temporary = state_file.with_suffix(".tmp")
-    temporary.write_text(json.dumps(state, ensure_ascii=False, indent=2), encoding="utf-8")
-    temporary.replace(state_file)
+    with TemporaryDirectory(dir=state_file.parent) as folder:
+        temporary = Path(folder) / state_file.name
+        temporary.write_text(json.dumps(state, ensure_ascii=False, indent=2), encoding="utf-8")
+        temporary.replace(state_file)
     print(draft)
     print(state["next_action"])

@@ -1,6 +1,6 @@
 # 中国年度调休数据
 
-卷轴读取公开静态文件，不向本站上传闹钟设置或个人日程。官方通知是日期依据，本站负责将通知整理成可校验的 JSON。当前发布内容为国办发明电〔2025〕7号对应的 2026 年安排。
+皮蛋读取公开静态文件，不向本站上传闹钟设置或个人日程。本站依据官方通知整理可校验的 JSON，可用年份和版本见[数据索引](../assets/holidays/cn/index.json)。
 
 文件入口为 `https://lmjian.github.io/assets/holidays/cn/index.json`。年度文件与博客一起由现有 GitHub Actions 构建并发布。客户端首次安装使用随 App 打包的数据，后续下载校验通过的更高版本；网络失败不清除旧数据。
 
@@ -30,7 +30,7 @@
 1. 对照国务院办公厅通知核对每个休息日和补班日。
 2. 新年度添加 `YYYY.v1.json`；更正添加新版本，保留已发布的旧文件。
 3. 用新文件的原始字节计算 SHA-256，再更新 `index.json` 中对应年度的条目。
-4. 运行 `python3 scripts/check_holidays.py` 和 `bundle exec ruby scripts/check_holiday_isolation.rb`，检查数据和网页隔离。新增年度时在检查脚本中增加依据官方通知独立整理的预期日期。
+4. 每次新增年度或修订时，在 `scripts/check_holidays.py` 的 `OFFICIAL_DATES` 中补充依据官方通知独立整理的预期日期。运行 `python3 scripts/check_holidays.py` 和 `bundle exec ruby scripts/check_holiday_isolation.rb`，检查数据和网页隔离。
 5. 推送到 `main`，等待 Pages 构建和部署成功。
 6. 下载线上索引和年度文件，核对哈希及日期，再报告发布成功。
 
